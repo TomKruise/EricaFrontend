@@ -3,17 +3,32 @@
       <div class="nav-container">
         <router-link to="/" class="logo">YourCompany</router-link>
         <div class="nav-links">
-          <router-link to="/">主页</router-link>
-          <router-link to="/products">所有商品</router-link>
-          <router-link to="/manage">管理</router-link>
-          <!-- 可扩展：关于我们、联系等 -->
+            <router-link to="/">主页</router-link>
+            <router-link to="/products">所有商品</router-link>
+            <template v-if="isLoggedIn">
+                <router-link to="/manage">管理</router-link>
+                <el-link type="info" @click="logout">退出</el-link>
+            </template>
+            <router-link v-else to="/login">登录</router-link>
         </div>
       </div>
     </div>
   </template>
   
   <script>
-  export default {}
+    export default {
+    computed: {
+        isLoggedIn() {
+        return !!localStorage.getItem('token')
+        }
+    },
+    methods: {
+        logout() {
+        localStorage.removeItem('token')
+        this.$router.push('/')
+        }
+    }
+    }
   </script>
   
   <style scoped>

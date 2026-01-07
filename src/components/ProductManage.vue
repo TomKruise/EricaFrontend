@@ -96,6 +96,20 @@
               style="width: 100%;"
             />
           </el-form-item>
+          <el-form-item label="商品图片" prop="imageUrl">
+            <el-upload
+                action="http://localhost:8081/api/upload"
+                :on-success="handleUploadSuccess"
+                :show-file-list="false"
+                accept="image/*"
+            >
+                <img v-if="form.imageUrl" :src="form.imageUrl" class="upload-preview" />
+                <el-button v-else size="small" type="primary">点击上传</el-button>
+            </el-upload>
+            <div v-if="form.imageUrl" style="margin-top:10px;">
+                <img :src="form.imageUrl" style="width:200px; height:200px; object-fit:cover;" />
+            </div>
+          </el-form-item>
           <el-form-item label="图片URL" prop="imageUrl">
             <el-input v-model="form.imageUrl" placeholder="请输入图片链接（如https://...）" />
             <div style="margin-top: 10px;" v-if="form.imageUrl">
@@ -159,6 +173,10 @@
       this.fetchProducts()
     },
     methods: {
+        handleUploadSuccess(res, file) {
+            this.form.imageUrl = res // res 是上传接口返回的图片URL
+            ElMessage.success('上传成功')
+        },
       // 获取所有商品
       async fetchProducts() {
         this.loading = true
