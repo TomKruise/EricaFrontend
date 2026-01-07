@@ -1,5 +1,6 @@
 <template>
-    <div>
+    <NavBar />
+    <div style="padding-top: 60px;">
       <h2>商品展示</h2>
       <el-row :gutter="20">
         <el-col :span="8" v-for="product in products" :key="product.id">
