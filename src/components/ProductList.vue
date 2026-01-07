@@ -1,0 +1,48 @@
+<template>
+    <div>
+      <h2>商品展示</h2>
+      <el-row :gutter="20">
+        <el-col :span="8" v-for="product in products" :key="product.id">
+          <el-card :body-style="{ padding: '0px' }">
+            <img :src="product.imageUrl" class="image" />
+            <div style="padding: 14px;">
+              <span>{{ product.name }}</span>
+              <div class="bottom">
+                <time class="time">{{ product.description }}</time>
+                <el-button type="text" class="button">价格: ¥{{ product.price }}</el-button>
+              </div>
+            </div>
+          </el-card>
+        </el-col>
+      </el-row>
+    </div>
+  </template>
+  
+  <script>
+  import axios from 'axios'
+  
+  export default {
+    data() {
+      return {
+        products: []
+      }
+    },
+    mounted() {
+      this.fetchProducts()
+    },
+    methods: {
+      fetchProducts() {
+        axios.get('http://localhost:8081/api/products').then(res => {
+          this.products = res.data
+        })
+      }
+    }
+  }
+  </script>
+  
+  <style>
+  .image { width: 100%; height: 200px; object-fit: cover; }
+  .bottom { margin-top: 13px; line-height: 12px; }
+  .button { padding: 0; float: right; }
+  .time { font-size: 13px; color: #999; }
+  </style>
