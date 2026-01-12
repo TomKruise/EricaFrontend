@@ -2,13 +2,17 @@ import { createRouter, createWebHistory } from 'vue-router'
 import HomePage from '../components/HomePage.vue'
 import ProductList from '../components/ProductList.vue'
 import ProductManage from '../components/ProductManage.vue'
-import Login from '../components/Login.vue'
+import Login from '../components/LoginPage.vue'
+import About from '../components/AboutPage.vue'
+import Contact from '../components/ContactPage.vue'
 
 const routes = [
   { path: '/', component: HomePage },
   { path: '/products', component: ProductList },
   { path: '/login', component: Login },
-  { path: '/manage', component: ProductManage }
+  { path: '/manage', component: ProductManage },
+  { path: '/about', component: About },
+  { path: '/contact', component: Contact }
 ]
 
 const router = createRouter({

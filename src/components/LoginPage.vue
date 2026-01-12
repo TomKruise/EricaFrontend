@@ -1,5 +1,6 @@
 <template>
     <div class="login-container">
+      <NavBar />
       <el-card class="login-card">
         <h2>管理员登录</h2>
         <el-form :model="form" :rules="rules" ref="formRef">
@@ -21,8 +22,10 @@
   <script>
   import axios from 'axios'
   import { ElMessage } from 'element-plus'
+  import NavBar from './NavBar.vue'
   
   export default {
+    components: { NavBar },
     data() {
       return {
         form: { username: '', password: '' },

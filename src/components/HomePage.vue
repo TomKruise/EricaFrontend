@@ -5,12 +5,12 @@
     <!-- Hero 区（全屏大图 + 标题） -->
     <section class="hero" v-if="featuredProduct">
       <div class="hero-content">
-        <h1>{{ featuredProduct.name }}</h1>
-        <p class="subtitle">{{ featuredProduct.description }}</p>
-        <p class="price">¥{{ featuredProduct.price }}</p>
+        <h1>{{ featuredProduct?.name }}</h1>
+        <p class="subtitle">{{ featuredProduct?.description }}</p>
+        <p class="price">{{ featuredProduct.price }} {{ $t('price_sign') }}</p>
         <div class="actions">
-          <el-button type="primary" size="large" round>了解更多</el-button>
-          <el-button size="large" round>立即询价</el-button>
+          <el-button type="primary" size="large" round>{{ $t('learn_more') }}</el-button>
+          <el-button size="large" round>{{ $t('inquiry') }}</el-button>
         </div>
       </div>
       <img :src="featuredProduct.imageUrl" class="hero-image" />
@@ -24,21 +24,44 @@
     <!-- 每个商品一个大 Section（Apple 风格堆叠） -->
     <section v-for="product in otherProducts" :key="product.id" class="product-section">
       <div class="section-content">
-        <h2>{{ product.name }}</h2>
+        <h2>{{ $t('hot_products') }} {{ product.name }}</h2>
         <p class="section-subtitle">{{ product.description }}</p>
-        <p class="section-price">¥{{ product.price }}</p>
+        <p class="section-price">{{ product.price }} {{ $t('price_sign') }}</p>
         <div class="section-actions">
-          <el-button type="primary" round>了解更多</el-button>
-          <el-button round>立即询价</el-button>
+          <el-button type="primary" round>{{ $t('learn_more') }}</el-button>
+          <el-button round>{{ $t('inquiry') }}</el-button>
         </div>
       </div>
       <img :src="product.imageUrl" class="section-image" />
     </section>
 
+    <!-- 公司信息部分 -->
+    <div class="company-info">
+      <el-row :gutter="20">
+        <el-col :span="12">
+          <h1>{{ $t('welcome') }}</h1>
+          <p>
+            {{ $t('company_desc') }}
+          </p>
+          <p><strong>{{ $t('contact_info') }}</strong></p>
+          <ul>
+            <li>{{ $t('email') }}</li>
+            <li>{{ $t('phone') }}</li>
+            <li>{{ $t('address') }}</li>
+          </ul>
+          <el-button type="primary" size="large">{{ $t('contact_us') }}</el-button>
+        </el-col>
+        <el-col :span="12">
+          <!-- 可以放公司图片或地图 -->
+          <img src="../assets/logo.png" alt="公司图片" style="width:100%; border-radius:8px;" />
+        </el-col>
+      </el-row>
+    </div>
+
     <!-- 页脚（简单版） -->
     <footer class="footer">
-      <p>&copy; 2026 Your Company. All rights reserved.</p>
-      <p>联系我们：info@yourcompany.com | +86-123-4567890</p>
+      <p>{{ $t('copyright') }}</p>
+      <p>{{ $t('contact_info') }}<br>{{ $t('email') }} | {{ $t('phone') }}</p>
     </footer>
   </div>
 </template>
@@ -186,5 +209,23 @@ export default {
   text-align: center;
   padding: 60px 20px;
   font-size: 14px;
+}
+
+.company-info {
+  padding: 40px;
+  background: #f9f9f9;
+  border-radius: 8px;
+}
+
+@media (max-width: 767px) {
+  .hero h1 { font-size: 40px; }
+  .subtitle { font-size: 20px; }
+  .price { font-size: 28px; }
+  .actions .el-button { display: block; margin: 10px auto; width: 80%; }
+  .section-content h2 { font-size: 36px; }
+  .section-subtitle { font-size: 18px; }
+  .section-price { font-size: 24px; }
+  .section-actions .el-button { display: block; margin: 10px auto; width: 80%; }
+  .hero, .product-section { min-height: 60vh; padding: 60px 20px; }
 }
 </style>

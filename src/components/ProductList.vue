@@ -46,4 +46,10 @@
   .bottom { margin-top: 13px; line-height: 12px; }
   .button { padding: 0; float: right; }
   .time { font-size: 13px; color: #999; }
+  @media (max-width: 767px) {
+  .toolbar { flex-direction: column; align-items: flex-start; }
+  .toolbar .el-input { width: 100%; margin-bottom: 10px; }
+  .el-table { font-size: 14px; }
+  .el-dialog { width: 90% !important; }
+}
   </style>

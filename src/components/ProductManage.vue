@@ -1,7 +1,7 @@
 <template>
     <NavBar />
     <div class="product-manage" style="padding-top: 60px;">
-      <h1>商品管理</h1>
+      <h1>{{ $t('product_management') }}</h1>
   
       <!-- 操作栏：搜索 + 添加按钮 -->
       <div class="toolbar">
@@ -96,19 +96,46 @@
               style="width: 100%;"
             />
           </el-form-item>
-          <el-form-item label="商品图片" prop="imageUrl">
+          <el-form-item :label="$t('product_image')" prop="imageUrl">
+            <!-- 上传组件 -->
             <el-upload
-                action="http://localhost:8081/api/upload"
-                :on-success="handleUploadSuccess"
-                :show-file-list="false"
-                accept="image/*"
+              action="http://localhost:8081/api/upload"
+              :on-success="handleUploadSuccess"
+              :show-file-list="false"
+              accept="image/*"
+              :limit="1"
             >
-                <img v-if="form.imageUrl" :src="form.imageUrl" class="upload-preview" />
-                <el-button v-else size="small" type="primary">点击上传</el-button>
+              <el-button size="small" type="primary" v-if="!form.imageUrl">
+                {{ $t('click_upload') }}
+              </el-button>
             </el-upload>
-            <div v-if="form.imageUrl" style="margin-top:10px;">
-                <img :src="form.imageUrl" style="width:200px; height:200px; object-fit:cover;" />
+
+            <!-- 已上传图片预览 + 删除按钮 -->
+            <div v-if="form.imageUrl" class="image-preview-container">
+              <img :src="form.imageUrl" class="upload-preview" />
+              <div class="delete-overlay">
+                <el-button
+                  type="danger"
+                  size="small"
+                  circle
+                  @click.stop="deleteImage"
+                >
+                  <el-icon><Delete /></el-icon>
+                </el-button>
+              </div>
             </div>
+
+            <!-- 重新上传按钮（当已有图片时） -->
+            <el-upload
+              v-if="form.imageUrl"
+              action="http://localhost:8081/api/upload"
+              :on-success="handleUploadSuccess"
+              :show-file-list="false"
+              accept="image/*"
+              style="margin-top: 10px;"
+            >
+              <el-button size="small">{{ $t('click_upload') }} (更换图片)</el-button>
+            </el-upload>
           </el-form-item>
           <el-form-item label="图片URL" prop="imageUrl">
             <el-input v-model="form.imageUrl" placeholder="请输入图片链接（如https://...）" />
@@ -137,10 +164,10 @@
   <script>
   import axios from 'axios'
   import { ElMessage, ElMessageBox } from 'element-plus'
-  import { Plus, Picture } from '@element-plus/icons-vue'
+  import { Plus, Picture, Delete } from '@element-plus/icons-vue'
   
   export default {
-    components: { Plus, Picture },
+    components: { Plus, Picture, Delete },
     data() {
       return {
         products: [],           // 所有商品数据
@@ -173,10 +200,8 @@
       this.fetchProducts()
     },
     methods: {
-        handleUploadSuccess(res, file) {
-            this.form.imageUrl = res // res 是上传接口返回的图片URL
-            ElMessage.success('上传成功')
-        },
+        // eslint-disable-next-line
+      
       // 获取所有商品
       async fetchProducts() {
         this.loading = true
@@ -263,6 +288,31 @@
             ElMessage.error('删除失败')
           }
         }).catch(() => {})
+      },
+
+      // 删除图片
+      async deleteImage() {
+        this.$confirm(this.$t('delete_confirm') + ' 该图片？', '提示', {
+          type: 'warning'
+        }).then(async () => {
+          try {
+            // 提取文件名调用后端删除接口
+            const filename = this.form.imageUrl.substring(this.form.imageUrl.lastIndexOf('/uploads/'));
+            await axios.delete(`http://localhost:8081/api/upload/delete?filename=${filename}`);
+            
+            this.form.imageUrl = '';
+            ElMessage.success('图片删除成功');
+          } catch (err) {
+            // 如果后端接口不存在或失败，只清空前端显示也OK
+            this.form.imageUrl = '';
+            ElMessage.warning('仅从商品移除图片（服务器文件未删除）');
+          }
+        }).catch(() => {});
+      },
+
+      handleUploadSuccess(res) {
+        this.form.imageUrl = res; // res 是上传接口返回的完整URL
+        ElMessage.success('上传成功');
       }
     }
   }
@@ -299,4 +349,50 @@
     background: #f5f7fa;
     color: #909399;
   }
+
+  .image-preview-container {
+  position: relative;
+  display: inline-block;
+  width: 200px;
+  height: 200px;
+}
+
+.upload-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #dcdfe6;
+}
+
+.delete-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.image-preview-container:hover .delete-overlay {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.6);
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.delete-overlay .el-button {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+  @media (max-width: 767px) {
+  .toolbar { flex-direction: column; align-items: flex-start; }
+  .toolbar .el-input { width: 100%; margin-bottom: 10px; }
+  .el-table { font-size: 14px; }
+  .el-dialog { width: 90% !important; }
+}
   </style>
