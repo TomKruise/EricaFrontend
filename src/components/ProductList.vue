@@ -20,8 +20,8 @@
   </template>
   
   <script>
-  import axios from 'axios'
   import NavBar from './NavBar.vue'
+  import { getProducts } from '@/api'
   
   export default {
     components: { NavBar },
@@ -34,10 +34,8 @@
       this.fetchProducts()
     },
     methods: {
-      fetchProducts() {
-        axios.get('http://localhost:8081/api/products').then(res => {
-          this.products = res.data
-        })
+      async fetchProducts() {
+        this.products = await getProducts()
       }
     }
   }

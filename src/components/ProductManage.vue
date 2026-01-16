@@ -170,6 +170,7 @@
   import { ElMessage, ElMessageBox } from 'element-plus'
   import { Plus, Picture, Delete } from '@element-plus/icons-vue'
   import NavBar from './NavBar.vue'
+  import { getProducts, createProduct } from '@/api'
 
   export default {
     components: { Plus, Picture, Delete, NavBar },
@@ -230,7 +231,7 @@
       async fetchProducts() {
         this.loading = true
         try {
-          const res = await axios.get('http://localhost:8081/api/products')
+          const res = await getProducts()
           this.products = res.data
           this.total = this.products.length
           this.filterAndPaginate()
@@ -284,7 +285,7 @@
   
           try {
             if (this.dialogType === 'add') {
-              await axios.post('http://localhost:8081/api/products', this.form)
+              await createProduct(this.form)
               ElMessage.success('添加成功')
             } else {
               // ... 验证
