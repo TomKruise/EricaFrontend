@@ -100,15 +100,19 @@
             <!-- 上传组件 -->
             <el-upload
               action="http://localhost:8081/api/upload"
-              :on-success="handleUploadSuccess"
-              :show-file-list="false"
+              :on-success="handleImageSuccess"
+              :on-remove="handleRemove"
+              :file-list="fileList"
+              list-type="picture-card"
+              :limit="10"
               accept="image/*"
-              :limit="1"
+              multiple
             >
               <el-button size="small" type="primary" v-if="!form.imageUrl">
                 {{ $t('click_upload') }}
               </el-button>
             </el-upload>
+            <div class="el-upload__tip">最多上传10张图片，支持拖拽排序</div>
 
             <!-- 已上传图片预览 + 删除按钮 -->
             <div v-if="form.imageUrl" class="image-preview-container">
@@ -165,11 +169,13 @@
   import axios from 'axios'
   import { ElMessage, ElMessageBox } from 'element-plus'
   import { Plus, Picture, Delete } from '@element-plus/icons-vue'
-  
+  import NavBar from './NavBar.vue'
+
   export default {
-    components: { Plus, Picture, Delete },
+    components: { Plus, Picture, Delete, NavBar },
     data() {
       return {
+        fileList: [], // 用于 el-upload 显示
         products: [],           // 所有商品数据
         tableData: [],          // 当前页显示的数据
         searchKeyword: '',
@@ -185,7 +191,7 @@
           name: '',
           description: '',
           price: 0,
-          imageUrl: ''
+          images: []  // [{ imageUrl: 'xxx' }, ...]
         },
         rules: {
           name: [{ required: true, message: '请输入商品名称', trigger: 'blur' }],
@@ -201,7 +207,25 @@
     },
     methods: {
         // eslint-disable-next-line
-      
+        handleImageSuccess(response, file, fileList) {
+          // response 是上传后返回的 URL
+          this.form.images.push({ imageUrl: response });
+          this.fileList = fileList.map(f => ({
+            name: f.name,
+            url: f.response || f.url
+          }));
+        },
+        
+        handleRemove(file, fileList) {
+          // 从 form.images 中移除对应项
+          const index = this.form.images.findIndex(img => img.imageUrl === file.url);
+          if (index > -1) this.form.images.splice(index, 1);
+          this.fileList = fileList;
+          
+          // 可选：调用后端删除文件接口
+          // axios.delete(`/api/upload/delete?filename=${file.url.split('/').pop()}`)
+        },
+        
       // 获取所有商品
       async fetchProducts() {
         this.loading = true
@@ -263,6 +287,12 @@
               await axios.post('http://localhost:8081/api/products', this.form)
               ElMessage.success('添加成功')
             } else {
+              // ... 验证
+              if (this.form.id) {
+                await axios.put(`http://localhost:8081/api/products/${this.form.id}`, this.form)
+              } else {
+                await axios.post('http://localhost:8081/api/products', this.form)
+              }
               await axios.put(`http://localhost:8081/api/products/${this.form.id}`, this.form)
               ElMessage.success('修改成功')
             }

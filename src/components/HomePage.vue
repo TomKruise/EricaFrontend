@@ -13,7 +13,7 @@
           <el-button size="large" round>{{ $t('inquiry') }}</el-button>
         </div>
       </div>
-      <img :src="featuredProduct.imageUrl" class="hero-image" />
+      <img :src="featuredProduct?.firstImageUrl" class="hero-image" />
     </section>
 
     <!-- 如果没有商品 -->
@@ -32,7 +32,7 @@
           <el-button round>{{ $t('inquiry') }}</el-button>
         </div>
       </div>
-      <img :src="product.imageUrl" class="section-image" />
+      <img :src="product.firstImageUrl" class="section-image" />
     </section>
 
     <!-- 公司信息部分 -->

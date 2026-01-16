@@ -1,5 +1,5 @@
 <template>
-    <NavBar />
+  <NavBar />
     <div style="padding-top: 60px;">
       <h2>商品展示</h2>
       <el-row :gutter="20">
@@ -21,8 +21,10 @@
   
   <script>
   import axios from 'axios'
+  import NavBar from './NavBar.vue'
   
   export default {
+    components: { NavBar },
     data() {
       return {
         products: []

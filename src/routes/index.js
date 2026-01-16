@@ -5,6 +5,7 @@ import ProductManage from '../components/ProductManage.vue'
 import Login from '../components/LoginPage.vue'
 import About from '../components/AboutPage.vue'
 import Contact from '../components/ContactPage.vue'
+import ProductDetail from '@/components/ProductDetail.vue'
 
 const routes = [
   { path: '/', component: HomePage },
@@ -12,7 +13,8 @@ const routes = [
   { path: '/login', component: Login },
   { path: '/manage', component: ProductManage },
   { path: '/about', component: About },
-  { path: '/contact', component: Contact }
+  { path: '/contact', component: Contact },
+  { path: '/products/:id', component: ProductDetail, props: true}
 ]
 
 const router = createRouter({

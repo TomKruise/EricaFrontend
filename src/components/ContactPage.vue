@@ -4,13 +4,13 @@
       <el-container direction="vertical" style="max-width: 800px; margin: 0 auto; padding: 40px 20px;">
         <h1>{{ $t('contact_title') }}</h1>
         <el-form ref="formRef" :model="form" :rules="rules" label-width="auto">
-          <el-form-item label="{{ $t('name') }}" prop="name">
+          <el-form-item :label="$t('name')" prop="name">
             <el-input v-model="form.name" placeholder="请输入您的姓名" />
           </el-form-item>
-          <el-form-item label="{{ $t('email') }}" prop="email">
+          <el-form-item :label="$t('email')" prop="email">
             <el-input v-model="form.email" placeholder="请输入您的邮箱" />
           </el-form-item>
-          <el-form-item label="{{ $t('message') }}" prop="message">
+          <el-form-item :label="$t('message')" prop="message">
             <el-input v-model="form.message" type="textarea" :rows="5" placeholder="请输入您的消息" />
           </el-form-item>
           <el-form-item>
