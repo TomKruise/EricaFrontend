@@ -17,13 +17,15 @@
         </el-row>
       </el-container>
     </div>
+    <FootBar />
   </template>
   
   <script>
   import NavBar from './NavBar.vue'
+  import FootBar from './FootBar.vue'
   
   export default {
-    components: { NavBar }
+    components: { NavBar, FootBar }
   }
   </script>
   

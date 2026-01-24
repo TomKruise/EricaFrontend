@@ -3,7 +3,7 @@ import axios from 'axios'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
 // 根据环境变量设置基础 URL（开发用代理，生产用实际地址）
-const baseURL = import.meta.env.VITE_API_BASE_URL || '/api'
+const baseURL = '/api'
 
 // 创建 axios 实例
 const service = axios.create({
@@ -38,18 +38,15 @@ service.interceptors.request.use(
 service.interceptors.response.use(
   response => {
     // 可选：关闭 loading
-
     const res = response.data
-
-    // 这里根据你的后端实际返回结构判断成功
     // 假设后端成功时返回 { code: 200, data: ..., msg: '成功' }
-    if (res.code === 200 || res.code === 0) {
-      return res.data // 直接返回 data，方便调用方使用
+    if (response.status === 200 || response.status === 0) {
+      return res // 直接返回 data，方便调用方使用
     }
 
     // 业务错误统一处理
-    ElMessage.error(res.msg || '请求失败，请稍后重试')
-    return Promise.reject(new Error(res.msg || 'Error'))
+    ElMessage.error(response.statusText || '请求失败，请稍后重试')
+    return Promise.reject(new Error(response.statusText || 'Error'))
   },
   error => {
     // 关闭 loading

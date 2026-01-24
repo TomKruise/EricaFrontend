@@ -15,6 +15,9 @@
         <el-button type="primary" @click="openDialog(null)">
           <el-icon><Plus /></el-icon> 添加商品
         </el-button>
+        <el-button type="primary" @click="openUserSettingDialog()" style="margin-left: 10px;">
+          修改密码
+        </el-button>
       </div>
   
       <!-- 商品表格 -->
@@ -162,6 +165,7 @@
           <el-button type="primary" @click="submitForm">确定</el-button>
         </template>
       </el-dialog>
+      <UserSetting ref="userSettingRef" />
     </div>
   </template>
   
@@ -171,9 +175,10 @@
   import { Plus, Picture, Delete } from '@element-plus/icons-vue'
   import NavBar from './NavBar.vue'
   import { getProducts, createProduct } from '@/api'
+  import UserSetting from '@/components/UserSetting.vue'
 
   export default {
-    components: { Plus, Picture, Delete, NavBar },
+    components: { Plus, Picture, Delete, NavBar, UserSetting },
     data() {
       return {
         fileList: [], // 用于 el-upload 显示
@@ -200,13 +205,19 @@
           price: [{ required: true, message: '请输入价格', trigger: 'change' }],
           imageUrl: [{ required: true, message: '请输入图片URL', trigger: 'blur' }]
         },
-        productFormRef: null
+        productFormRef: null,
+        userSettingRef: null
       }
     },
     mounted() {
       this.fetchProducts()
+      this.userSettingRef = this.$refs.userSettingRef
     },
     methods: {
+      openUserSettingDialog() {
+        this.userSettingRef.openDialog(); // 调用 UserSetting 的方法
+      },
+
         // eslint-disable-next-line
         handleImageSuccess(response, file, fileList) {
           // response 是上传后返回的 URL

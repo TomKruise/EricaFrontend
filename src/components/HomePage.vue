@@ -35,43 +35,17 @@
       <img :src="product.firstImageUrl" class="section-image" />
     </section>
 
-    <!-- 公司信息部分 -->
-    <div class="company-info">
-      <el-row :gutter="20">
-        <el-col :span="12">
-          <h1>{{ $t('welcome') }}</h1>
-          <p>
-            {{ $t('company_desc') }}
-          </p>
-          <p><strong>{{ $t('contact_info') }}</strong></p>
-          <ul>
-            <li>{{ $t('email') }}</li>
-            <li>{{ $t('phone') }}</li>
-            <li>{{ $t('address') }}</li>
-          </ul>
-          <el-button type="primary" size="large">{{ $t('contact_us') }}</el-button>
-        </el-col>
-        <el-col :span="12">
-          <!-- 可以放公司图片或地图 -->
-          <img src="../assets/logo.png" alt="公司图片" style="width:100%; border-radius:8px;" />
-        </el-col>
-      </el-row>
-    </div>
-
-    <!-- 页脚（简单版） -->
-    <footer class="footer">
-      <p>{{ $t('copyright') }}</p>
-      <p>{{ $t('contact_info') }}<br>{{ $t('email') }} | {{ $t('phone') }}</p>
-    </footer>
+    <FootBar />
   </div>
 </template>
 
 <script>
 import axios from 'axios'
 import NavBar from './NavBar.vue'
+import FootBar from './FootBar.vue'
 
 export default {
-  components: { NavBar },
+  components: { NavBar, FootBar },
   data() {
     return {
       products: [],
@@ -201,14 +175,6 @@ export default {
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.footer {
-  background: #111;
-  color: #888;
-  text-align: center;
-  padding: 60px 20px;
-  font-size: 14px;
 }
 
 .company-info {

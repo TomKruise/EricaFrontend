@@ -17,14 +17,16 @@
         </el-col>
       </el-row>
     </div>
+  <FootBar />
   </template>
   
   <script>
   import NavBar from './NavBar.vue'
+  import FootBar from './FootBar.vue'
   import { getProducts } from '@/api'
   
   export default {
-    components: { NavBar },
+    components: { NavBar, FootBar },
     data() {
       return {
         products: []

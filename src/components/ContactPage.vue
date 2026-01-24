@@ -19,15 +19,17 @@
         </el-form>
       </el-container>
     </div>
+    <FootBar />
   </template>
   
   <script>
   import axios from 'axios'
   import { ElMessage } from 'element-plus'
   import NavBar from './NavBar.vue'
+  import FootBar from './FootBar.vue'
   
   export default {
-    components: { NavBar },
+    components: { NavBar, FootBar },
     data() {
       return {
         form: { name: '', email: '', message: '' },

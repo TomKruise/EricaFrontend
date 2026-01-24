@@ -18,12 +18,16 @@
         <p>{{ product.description }}</p>
       </el-container>
     </div>
+    <FootBar />
   </template>
   
   <script>
   import axios from 'axios'
+  import NavBar from './NavBar.vue'
+  import FootBar from './FootBar.vue'
   
   export default {
+    components: { NavBar, FootBar },
     data() {
       return {
         product: { images: [] }

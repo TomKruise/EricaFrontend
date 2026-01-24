@@ -23,6 +23,7 @@
   import axios from 'axios'
   import { ElMessage } from 'element-plus'
   import NavBar from './NavBar.vue'
+  import { login } from '@/api' // 假设有一个登录的 API 方法
   
   export default {
     components: { NavBar },
@@ -38,8 +39,8 @@
     methods: {
       async login() {
         try {
-          const res = await axios.post('http://localhost:8081/api/auth/login', this.form)
-          localStorage.setItem('token', res.data.token)
+          const res = await login(this.form)
+          localStorage.setItem('token', res.token)
           ElMessage.success('登录成功')
           this.$router.push('/manage')
         } catch (err) {
